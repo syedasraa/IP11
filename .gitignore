@@ -1,0 +1,7 @@
+# macOS and editor clutter
+.DS_Store
+.vscode/
+
+# Source videos (not used by the website)
+*.mp4
+*.mov

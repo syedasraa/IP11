@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plant library – EXORA</title>
+<meta name="description" content="The plants in the EXORA virtual garden: names, botanical facts, scents and learning objectives.">
+<meta name="theme-color" content="#1F2640">
+<link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/exora.css">
+</head>
+<body data-page="library">
+<a class="skip-link" href="#main">Skip to content</a>
+<div data-site-header></div>
+<main id="main">
+<header class="page-head">
+  <div class="container">
+    <h1>Plant library</h1>
+    <p class="lead">Every plant in the virtual garden has its own station with the same structure: what it is, how it works, how it smells and what to learn from it.</p>
+    <div class="notice"><span class="status" data-s="draft">Provisional</span><span>This plant selection follows the Team 3 design system. The final list is confirmed by Team 2.</span></div>
+  </div>
+</header>
+
+<section class="section tight">
+  <div class="container">
+    <h2 class="sr-only">Plants</h2>
+    <div class="plant-grid" data-render="plant-cards"></div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container split">
+    <div class="a"><h2>What every plant page covers</h2><p class="lead" style="margin-top:16px">The same fields for every plant, so learners and educators always know where to find things.</p></div>
+    <div class="b">
+      <div class="cols ruled" style="--n:2">
+        <div><h3>The plant</h3><p class="muted">Name, botanical name, image, introduction and botanical characteristics.</p></div>
+        <div><h3>How it works</h3><p class="muted">Plant anatomy and interesting facts.</p></div>
+        <div><h3>The scent</h3><p class="muted">The associated scent and a description of how it smells.</p></div>
+        <div><h3>The lesson</h3><p class="muted">Learning objectives, the related VR interaction and further information.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div data-site-footer></div>
+<noscript><p style="padding:24px">Some sections of this site are built with JavaScript. Please enable it to see all content.</p></noscript>
+<script src="content/site.js"></script>
+<script src="content/plants.js"></script>
+<script src="assets/js/exora.js"></script>
+</body>
+</html>

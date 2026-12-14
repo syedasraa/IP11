@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technology – EXORA</title>
+<meta name="description" content="How the EXORA virtual garden, scent-delivery device and software work together, and what exists today.">
+<meta name="theme-color" content="#1F2640">
+<link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/exora.css">
+</head>
+<body data-page="technology">
+<a class="skip-link" href="#main">Skip to content</a>
+<div data-site-header></div>
+<main id="main">
+<header class="page-head">
+  <div class="container">
+    <h1>Technology</h1>
+    <p class="lead">EXORA brings together a virtual botanical environment, a physical scent-delivery device and the software that connects them. This page separates what exists today from what is still planned.</p>
+    <div class="legend" aria-label="Status key">
+      <span class="status" data-s="prototype">Clickable prototype</span>
+      <span class="status" data-s="simulated">Simulated in prototype</span>
+      <span class="status" data-s="dev">In development</span>
+      <span class="status" data-s="concept">Concept</span>
+      <span class="status" data-s="designed">Design requirement</span>
+      <span class="status" data-s="tbc">To be confirmed</span>
+    </div>
+    <ul class="on-page" aria-label="On this page">
+      <li><a href="#system">The system</a></li><li><a href="#hardware">Hardware</a></li><li><a href="#environment">Virtual environment</a></li><li><a href="#activation">Scent activation</a></li><li><a href="#specs">Specifications</a></li><li><a href="#status">Development status</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="section night" id="system">
+  <div class="container">
+    <div class="section-head">
+      <h2>How a scent reaches the learner</h2>
+      <p class="lead">The intended design. How the software signals the device is not yet confirmed.</p>
+    </div>
+    <ol class="flow">
+      <li><b>Learner opts in</b><span>Chooses Activate scent on the plant card.</span><span class="status" data-s="designed">Design requirement</span></li>
+      <li><b>Garden software</b><span>Sends an activation signal for the selected plant.</span><span class="status" data-s="simulated">Simulated</span></li>
+      <li><b>Connection</b><span>Signal from the software to the device. Connection type <em data-tbc="Hardware–VR connection type" data-team="1, 2"></em></span><span class="status" data-s="tbc">To be confirmed</span></li>
+      <li><b>Scent device</b><span>Releases a small, controlled amount of the matching scent.</span><span class="status" data-s="dev">In development</span></li>
+      <li><b>Learner</b><span>Smells the plant while looking at it, and can stop at any time.</span><span class="status" data-s="designed">Design requirement</span></li>
+    </ol>
+    <figure class="media" style="--ratio:21/9;margin-top:clamp(36px,5vw,56px)" data-ph="System architecture diagram" data-team="1, 2"></figure>
+  </div>
+</section>
+
+<section class="section" id="hardware">
+  <div class="container split">
+    <div class="a">
+      <h2>Hardware</h2>
+      <p class="lead" style="margin-top:16px">Team 1 is developing two scent-delivery concepts: a shared tabletop station and a personal wearable module.</p>
+      <h3 style="margin-top:28px">Scent-delivery mechanism</h3>
+      <p data-pend="how the device stores, releases and stops a scent" data-team="1"></p>
+      <div class="actions"><a class="btn btn-secondary" href="products.html">See both devices</a></div>
+    </div>
+    <div class="b"><div data-render="tech-fields"></div></div>
+  </div>
+</section>
+
+<section class="section alt" id="environment">
+  <div class="container split center">
+    <div class="a">
+      <h2>Virtual environment</h2>
+      <p class="lead" style="margin-top:16px">Team 2 builds the virtual botanical garden: the space, the plants, the stations and the interface the learner sees in the headset.</p>
+      <p>The interface follows the Team 3 design system: the garden stays visible, and small, clear panels support discovery rather than compete with it.</p>
+      <p data-pend="headset and platform, and whether the experience is described as VR or MR" data-team="2"></p>
+    </div>
+    <div class="b"><figure class="media" data-ph="VR screenshot: the botanical environment" data-team="2"></figure></div>
+  </div>
+</section>
+
+<section class="section" id="activation">
+  <div class="container">
+    <div class="section-head">
+      <h2>The scent activation process</h2>
+      <p class="lead">Four moments in every scent, from the learner's choice to the end of the scent.</p>
+    </div>
+    <ol class="steps-row">
+      <li><h3>Ask first</h3><p>The interface asks the learner. Nothing happens without a yes.</p><span class="status" data-s="designed">Design requirement</span></li>
+      <li><h3>Signal</h3><p>The software tells the device which scent to release.</p><span class="status" data-s="tbc">To be confirmed</span></li>
+      <li><h3>Release</h3><p>The device releases the scent for the selected plant.</p><span class="status" data-s="dev">In development</span></li>
+      <li><h3>Stop or finish</h3><p>Stop Scent stays visible. How scent clears before the next plant is <em data-tbc="How scent clears between plants" data-team="1"></em>.</p><span class="status" data-s="tbc">To be confirmed</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section alt" id="specs">
+  <div class="container">
+    <div class="section-head">
+      <h2>Technical specifications</h2>
+      <p class="lead">Values appear here once Team 1 confirms them. Unconfirmed values are marked TBC.</p>
+    </div>
+    <div data-render="product-compare"></div>
+    <div class="cols" style="--n:2;margin-top:clamp(36px,5vw,56px)">
+      <figure class="media" style="--ratio:4/3" data-ph="Product photograph" data-team="1"></figure>
+      <figure class="media" style="--ratio:4/3" data-ph="CAD render" data-team="1"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="status">
+  <div class="container">
+    <div class="section-head"><h2>Development status</h2><p class="lead">Where each part of the system stands today.</p></div>
+    <div data-render="tech-status"></div>
+  </div>
+</section>
+</main>
+
+<div data-site-footer></div>
+<noscript><p style="padding:24px">Some sections of this site are built with JavaScript. Please enable it to see all content.</p></noscript>
+<script src="content/site.js"></script>
+<script src="content/technology.js"></script>
+<script src="content/products.js"></script>
+<script src="assets/js/exora.js"></script>
+</body>
+</html>

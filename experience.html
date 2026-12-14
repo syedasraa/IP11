@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The experience – EXORA</title>
+<meta name="description" content="The intended learning journey through the EXORA virtual botanical garden, step by step.">
+<meta name="theme-color" content="#1F2640">
+<link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/exora.css">
+</head>
+<body data-page="experience">
+<a class="skip-link" href="#main">Skip to content</a>
+<div data-site-header></div>
+<main id="main">
+<header class="page-head">
+  <div class="container">
+    <h1>The experience</h1>
+    <p class="lead">A calm, guided visit through a virtual botanical garden, where each plant can be explored, understood and, if the learner wants, smelled.</p>
+    <div class="notice"><span class="status" data-s="draft">Intended journey</span><span>This is the planned learning journey. Each step shows its current state. Teams 2 and 1 confirm what is implemented.</span></div>
+    <ul class="on-page" aria-label="On this page">
+      <li><a href="#journey">The journey</a></li><li><a href="#scent">The scent moment</a></li><li><a href="#information">How information appears</a></li><li><a href="#activities">Activities</a></li><li><a href="#connection">Garden and device</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="section" id="journey">
+  <div class="container">
+    <h2 class="sr-only">The journey, step by step</h2>
+    <ol class="journey">
+      <li>
+        <div class="copy">
+          <h3>Enter the garden</h3>
+          <p>Put on the headset and arrive in a calm virtual botanical garden. A short onboarding explains the four steps and reminds the learner to take breaks if they need them.</p>
+          <span class="status" data-s="designed">Designed in the Team 3 design system</span>
+        </div>
+        <figure class="media" data-ph="VR screenshot: welcome and onboarding" data-team="2"></figure>
+      </li>
+      <li>
+        <div class="copy">
+          <h3>Explore the plants</h3>
+          <p>Station markers show where each plant is, with a small count of how many stations the learner has discovered. A short prompt guides the way to the next one.</p>
+          <span class="status" data-s="designed">Designed in the Team 3 design system</span>
+        </div>
+        <figure class="media" data-ph="VR screenshot: garden overview with station markers" data-team="2"></figure>
+      </li>
+      <li>
+        <div class="copy">
+          <h3>Choose a plant</h3>
+          <p>At a station, the learner selects the plant to look at it more closely.</p>
+          <p class="small" data-pend="whether learners can select plant parts such as a flower or leaf, and how" data-team="2"></p>
+        </div>
+        <figure class="media" data-ph="VR screenshot: selecting a plant" data-team="2"></figure>
+      </li>
+      <li>
+        <div class="copy">
+          <h3>Discover how it works</h3>
+          <p>A floating card shows the plant's name, a one-line introduction, a botanical fact and a fun fact, placed so it doesn't hide the garden.</p>
+          <span class="status" data-s="designed">Designed in the Team 3 design system</span>
+          <p class="small" style="margin-top:14px" data-pend="how plant anatomy is shown and labelled in the garden" data-team="2"></p>
+        </div>
+        <figure class="media" data-ph="VR screenshot: plant discovery card" data-team="2"></figure>
+      </li>
+      <li>
+        <div class="copy">
+          <h3>Smell it, if you want</h3>
+          <p>The learner is asked before any scent is released. Activate and Skip are equally easy to choose, and once a scent is active, Stop Scent stays visible.</p>
+          <span class="status" data-s="simulated">Simulated in the prototype</span>
+        </div>
+        <div class="visual">
+          <figure class="media has-art" style="--ratio:5/4" role="img" aria-label="Illustration: a headset view of a lavender bed in a virtual greenhouse, a tabletop scent unit beside it, and a card asking whether to activate the lavender scent, with equal Activate and Skip buttons.">
+            <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCEBDD"/><stop offset="1" stop-color="#FFF8E9"/></linearGradient>
+          <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DB99A"/><stop offset="1" stop-color="#6E9470"/></linearGradient>
+          <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF8E9" stop-opacity=".9"/><stop offset="1" stop-color="#FFF8E9" stop-opacity="0"/></radialGradient>
+          <g id="bud"><ellipse rx="4.2" ry="6.5" fill="#9C84C2"/><ellipse rx="2.2" ry="4" cx="-1" cy="-1" fill="#CDBEE3"/></g>
+          <g id="spike"><path d="M0 0 C1 -40 -2 -80 0 -120" stroke="#5E8A63" stroke-width="2.4" fill="none"/>
+            <use href="#bud" x="0" y="-120"/><use href="#bud" x="-4" y="-110" transform="rotate(-12 -4 -110)"/><use href="#bud" x="4" y="-104" transform="rotate(12 4 -104)"/><use href="#bud" x="-4" y="-96"/><use href="#bud" x="4" y="-90"/><use href="#bud" x="0" y="-82"/></g>
+        </defs>
+        <rect width="500" height="400" fill="url(#sky)"/>
+        <g stroke="#9DB99A" stroke-width="2" fill="none" opacity=".55"><path d="M40 210V60q210-90 420 0v150"/><path d="M110 210V40M180 210V26M250 210V22M320 210V26M390 210V40"/><path d="M40 130h420"/></g>
+        <circle cx="250" cy="70" r="90" fill="url(#glow)"/>
+        <path d="M0 250q120-50 250-20t250-10v180H0z" fill="url(#hill)"/>
+        <path d="M0 300q140-40 280-10t220 0v110H0z" fill="#4F7A57"/>
+        <g transform="translate(60 330)"><use href="#spike"/><use href="#spike" x="24" transform="rotate(8 24 0)"/><use href="#spike" x="-20" transform="rotate(-10 -20 0)"/><use href="#spike" x="48" y="6" transform="rotate(14 48 6)"/></g>
+        <g transform="translate(180 345) scale(.85)"><use href="#spike"/><use href="#spike" x="22" transform="rotate(9 22 0)"/><use href="#spike" x="-22" transform="rotate(-8 -22 0)"/></g>
+        <ellipse cx="380" cy="368" rx="70" ry="10" fill="#26382B" opacity=".25"/>
+        <rect x="325" y="300" width="110" height="64" rx="18" fill="#FFF8E9"/><rect x="325" y="300" width="110" height="20" rx="10" fill="#E9F1E5"/>
+        <rect x="345" y="288" width="70" height="16" rx="8" fill="#315B3C"/><circle cx="356" cy="342" r="6" fill="#B9A5D4"/><circle cx="374" cy="342" r="6" fill="#9BBE9B"/><circle cx="392" cy="342" r="6" fill="#F1D56F"/><circle cx="410" cy="342" r="6" fill="#B87950"/>
+        <g stroke="#B9A5D4" stroke-width="3" fill="none" stroke-linecap="round"><path class="wave" d="M365 282c-14-20 14-34 0-56s10-36 0-54"/><path class="wave" d="M384 282c-14-22 16-36 2-60s10-36 0-56" style="animation-delay:-1s"/><path class="wave" d="M403 282c-12-18 12-30 0-50" style="animation-delay:-2s"/></g>
+      </svg>
+            <div class="scard"><small>Station 1 of 4</small><b>Lavender</b><small>Would you like to smell it?</small><div class="row"><span class="act">Activate scent</span><span class="skip">Skip</span></div></div>
+            <div class="stopper"><i></i>Stop scent and Exit always visible</div>
+          </figure>
+          <p class="figure-note">Illustration of the scent prompt, not a screenshot.</p>
+        </div>
+      </li>
+      <li>
+        <div class="copy">
+          <h3>Check what you learned</h3>
+          <p>A short quiz and an optional rating close each station. At the end, a summary shows the stations discovered and the quiz result, with options to explore again or exit.</p>
+          <span class="status" data-s="designed">Designed in the Team 3 design system</span>
+          <p class="small" style="margin-top:14px" data-pend="quiz questions and answers for each plant" data-team="2"></p>
+        </div>
+        <figure class="media" data-ph="VR screenshot: quiz and completion summary" data-team="2"></figure>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section night" id="scent">
+  <div class="container split">
+    <div class="a">
+      <h2>The learner decides about every scent</h2>
+      <p class="lead" style="margin-top:16px">Smell is personal, so the scent is always an offer, never a surprise.</p>
+      <div class="actions"><a class="btn btn-secondary" href="safety.html">Safety and accessibility</a></div>
+    </div>
+    <div class="b">
+      <ul class="check">
+        <li><span><b>Opt-in, never automatic.</b> Nothing is released when a learner approaches a station.</span></li>
+        <li><span><b>Skip is as easy as yes.</b> Skip Scent is visible at every station.</span></li>
+        <li><span><b>Stop at any moment.</b> While a scent is active, Stop Scent is easy to find.</span></li>
+        <li><span><b>Pause and exit.</b> Both are available throughout the experience.</span></li>
+        <li><span><b>A full route without scent.</b> The whole journey can be completed without smelling anything.</span></li>
+        <li><span><b>Honest about the prototype.</b> Until the device is connected, scent activation is labelled as a simulation.</span></li>
+      </ul>
+      <p class="small muted" style="margin-top:20px">Source: interaction and safety patterns in the Team 3 design system v1.0.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="information">
+  <div class="container split center">
+    <div class="a">
+      <h2>How botanical information appears</h2>
+      <p class="lead" style="margin-top:16px">Short facts first. More detail only when the learner chooses to explore, so the garden stays the main experience.</p>
+      <p>Every station uses the same card structure and its own accent colour, which helps learners recognise each plant.</p>
+      <a class="text-link" href="library.html">See the plant library</a>
+    </div>
+    <div class="b">
+      <ol class="hierarchy" aria-label="Order of information on a plant card">
+        <li>Plant name <small>Lavender</small></li>
+        <li>One-line introduction <small>What it is</small></li>
+        <li>Botanical fact <small>How it works</small></li>
+        <li>Fun fact <small>Something memorable</small></li>
+        <li>Learning topic <small>Flower structure and aromatic oils</small></li>
+        <li>Optional scent action <small>Activate or Skip</small></li>
+      </ol>
+      <p class="figure-note">Information order from the plant station content pattern in the Team 3 design system.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="activities">
+  <div class="container">
+    <div class="section-head"><h2>Learning activities</h2><p class="lead">Each station ends with a short activity, kept brief so it supports the visit rather than interrupting it.</p></div>
+    <div class="cols ruled" style="--n:2">
+      <div>
+        <h3>Quick quiz</h3>
+        <p class="muted">A few questions per plant to check what stuck, with immediate feedback.</p>
+        <p data-pend="quiz format, number of questions and feedback style" data-team="2"></p>
+      </div>
+      <div>
+        <h3>Optional feedback</h3>
+        <p class="muted">Learners can rate pleasantness, perceived intensity, how they responded and their comfort, or skip the feedback entirely.</p>
+        <p class="small muted">Source: Team 3 design system, feedback screen.</p>
+      </div>
+    </div>
+    <div class="cols" style="--n:2;margin-top:clamp(36px,5vw,56px)">
+      <figure class="media" data-ph="Interaction flow diagram" data-team="3"></figure>
+      <figure class="media" data-ph="Walkthrough video of the experience" data-team="2"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="connection">
+  <div class="container split center">
+    <div class="a"><h2>How the garden and the device connect</h2></div>
+    <div class="b">
+      <p class="lead">When the learner accepts a scent, the garden software is intended to send an activation signal to the scent device, which then releases the matching scent.</p>
+      <p>Until the device is connected, the prototype simulates this step and says so on screen.</p>
+      <div class="actions"><a class="btn btn-secondary" href="technology.html">How the technology works</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div data-site-footer></div>
+<noscript><p style="padding:24px">Some sections of this site are built with JavaScript. Please enable it to see all content.</p></noscript>
+<script src="content/site.js"></script>
+<script src="assets/js/exora.js"></script>
+</body>
+</html>
