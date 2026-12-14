@@ -13,6 +13,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/exora.css">
+<script>
+/* Opening intro: decide before the first paint (see assets/js/intro.js). */
+(function () {
+  try {
+    var force = /[?&]intro\b/.test(location.search);
+    var seen = sessionStorage.getItem('exora-intro') === '1';
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (force || (!seen && !calm && !location.hash)) {
+      document.documentElement.classList.add('intro-pending');
+      window.__exoraIntroFailsafe = setTimeout(function () {
+        document.documentElement.classList.remove('intro-pending', 'intro-playing');
+        var o = document.querySelector('.intro'); if (o) o.parentNode.removeChild(o);
+        try { document.dispatchEvent(new CustomEvent('exora:intro-done')); } catch (e) {}
+      }, 8000);
+    }
+  } catch (e) {}
+})();
+</script>
 </head>
 <body data-page="home">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -179,5 +197,6 @@
 <script src="content/site.js"></script>
 <script src="content/plants.js"></script>
 <script src="assets/js/exora.js"></script>
+<script src="assets/js/intro.js"></script>
 </body>
 </html>

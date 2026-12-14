@@ -452,10 +452,70 @@
     function settle() {
       if (done) return; done = true;
       els.forEach(function (c, k) { c.style.transform = 'translate(0,0)'; c.style.opacity = dots[k].o; });
+      // the entrance lasts up to 900 ms delay + 2.6 s transition; then the ring can react to the cursor
+      setTimeout(function () { repel(svg, els, dots); }, 3600);
     }
-    svg.getBoundingClientRect(); // commit the start positions before transitioning
-    requestAnimationFrame(function () { requestAnimationFrame(settle); });
-    setTimeout(settle, 120); // fallback if animation frames are throttled (background tab)
+    function start() {
+      svg.getBoundingClientRect(); // commit the start positions before transitioning
+      requestAnimationFrame(function () { requestAnimationFrame(settle); });
+      setTimeout(settle, 120); // fallback if animation frames are throttled (background tab)
+    }
+    // When the opening intro is playing (index.html, see intro.js), the ring waits for it
+    // to finish so its entrance continues the intro instead of running hidden beneath it.
+    if (document.documentElement.classList.contains('intro-pending')) {
+      document.addEventListener('exora:intro-done', start, { once: true });
+    } else {
+      start();
+    }
+  }
+
+  /* Hero ring: particles near the cursor drift gently away and spring back.
+     Mouse / trackpad only (never touch), never with reduced motion. Runs only while
+     something is moving, so it costs nothing when the cursor is elsewhere. */
+  function repel(svg, els, dots) {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (!svg.getScreenCTM) return;
+    var RADIUS = 80, PUSH = 16, EASE = 0.1;      // in hero-ring units (the viewBox is 680 wide; the ring radius is 210)
+    var off = dots.map(function () { return { x: 0, y: 0 }; });
+    var cursor = null, running = false, pt = svg.createSVGPoint();
+    els.forEach(function (c) { c.style.transition = 'opacity 2.2s ease'; });   // transform is now driven here
+
+    function frame() {
+      var moving = false;
+      for (var k = 0; k < dots.length; k++) {
+        var d = dots[k], tx = 0, ty = 0;
+        if (cursor) {
+          var dx = d.x - cursor.x, dy = d.y - cursor.y, dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < RADIUS && dist > 0.01) {
+            var f = 1 - dist / RADIUS, push = PUSH * f * f * (d.far > 0.5 ? 1 : 0.6);
+            tx = dx / dist * push; ty = dy / dist * push;
+          }
+        }
+        var o = off[k], nx = o.x + (tx - o.x) * EASE, ny = o.y + (ty - o.y) * EASE;
+        if (Math.abs(tx - nx) < 0.05 && Math.abs(ty - ny) < 0.05) { nx = tx; ny = ty; }   // land exactly
+        if (nx !== o.x || ny !== o.y) {
+          moving = true;
+          o.x = nx; o.y = ny;
+          els[k].style.transform = 'translate(' + nx.toFixed(2) + 'px,' + ny.toFixed(2) + 'px)';
+        }
+      }
+      running = moving;
+      if (moving) requestAnimationFrame(frame);
+    }
+    function wake() { if (!running) { running = true; requestAnimationFrame(frame); } }
+
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      var m = svg.getScreenCTM();
+      if (!m) return;
+      pt.x = e.clientX; pt.y = e.clientY;
+      var p = pt.matrixTransform(m.inverse());
+      var near = p.x > -40 - RADIUS && p.x < 640 + RADIUS && p.y > -40 - RADIUS && p.y < 640 + RADIUS;
+      if (!near && !cursor) return;
+      cursor = near ? { x: p.x, y: p.y } : null;
+      wake();
+    }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', function () { cursor = null; wake(); });
   }
 
   header();

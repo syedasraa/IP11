@@ -414,3 +414,12 @@ h2+.lead{margin-top:16px}
 .price-avail{font:500 14px var(--font-body);color:var(--ink-soft)}
 .spec .group-row th{font:600 15px var(--font-display);color:var(--ink);padding-top:28px;border-bottom:1.5px solid var(--ink);width:auto}
 .night .spec .group-row th{color:var(--mist)}
+
+/* ---------- opening intro (home page, see assets/js/intro.js) ---------- */
+html.intro-pending{background:var(--night)}
+html.intro-pending body{visibility:hidden}
+html.intro-playing .site-header .logo-link img{opacity:0}
+.intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;visibility:visible;pointer-events:none}
+.intro-bg{position:absolute;inset:0;background:var(--night)}
+.intro-logo{position:relative;display:block;width:min(76vw,560px);height:auto;aspect-ratio:472/158;overflow:visible;transform-origin:0 0;
+  margin-bottom:calc(min(76vw,560px) * 45 / 472)}  /* centres wordmark + tagline as one group */
